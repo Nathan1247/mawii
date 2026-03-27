@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love | Eternal Memories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:italic,wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --love-pink: #ffafbd;
+            --love-red: #ff385c;
+            --deep-rose: #800020;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7e2 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--deep-rose);
+            overflow-x: hidden;
+        }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+        .serif { font-family: 'Playfair Display', serif; }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: var(--love-red);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 6s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(255, 56, 92, 0.1);
+            border-radius: 20px;
+        }
+
+        .memory-slot {
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            border-radius: 15px;
+            position: relative;
+            transition: transform 0.3s ease;
+            background: #fff;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .memory-slot:hover {
+            transform: scale(1.05) rotate(2deg);
+            z-index: 10;
+        }
+
+        .video-container {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #000;
+            border: 4px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .memory-slot img, .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            background: var(--love-red);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            background: var(--deep-rose);
+            transform: scale(1.05);
+        }
+
+        .music-controller {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        #yt-player-container {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+    <div id="yt-player-container"><div id="player"></div></div>
+
+    <!-- HEADER -->
+    <header class="relative h-screen flex flex-col items-center justify-center text-center p-6">
+        <div class="z-10">
+            <h1 class="serif text-5xl md:text-8xl mb-4 text-[#800020] animate-pulse">To My Dearest Love</h1>
+            <p class="cursive text-3xl md:text-5xl text-[#ff385c]">Every moment with you is a treasure...</p>
+            
+            <div class="mt-8 flex justify-center">
+                <button id="start-music-btn" class="upload-btn px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2">
+                    <span>🎵</span> Start Our Music
+                </button>
+            </div>
+
+            <div class="mt-10 animate-bounce">
+                <span class="text-4xl">👇</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN GALLERY -->
+    <main class="max-w-6xl mx-auto px-6 py-20 relative z-10">
+        
+        <!-- VIDEO SECTION: MY BELOVED GIRL (3 Videos) -->
+        <section class="mb-32">
+            <h2 class="serif text-4xl mb-12 text-center">My Beloved Girl</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Video Slot 1 -->
+                <div class="video-container relative flex items-center justify-center">
+                    <video id="video-1" controls class="w-full h-full hidden"></video>
+                    <div id="placeholder-1" class="text-center p-4">
+                        <p class="cursive text-xl text-white mb-3">Video One</p>
+                        <input type="file" id="upload-v1" accept="video/*" class="hidden" onchange="handleVideo(this, 'video-1', 'placeholder-1')">
+                        <button onclick="document.getElementById('upload-v1').click()" class="upload-btn px-4 py-1 text-xs rounded-full font-bold">Upload</button>
+                    </div>
+                </div>
+                <!-- Video Slot 2 -->
+                <div class="video-container relative flex items-center justify-center">
+                    <video id="video-2" controls class="w-full h-full hidden"></video>
+                    <div id="placeholder-2" class="text-center p-4">
+                        <p class="cursive text-xl text-white mb-3">Video Two</p>
+                        <input type="file" id="upload-v2" accept="video/*" class="hidden" onchange="handleVideo(this, 'video-2', 'placeholder-2')">
+                        <button onclick="document.getElementById('upload-v2').click()" class="upload-btn px-4 py-1 text-xs rounded-full font-bold">Upload</button>
+                    </div>
+                </div>
+                <!-- Video Slot 3 -->
+                <div class="video-container relative flex items-center justify-center">
+                    <video id="video-3" controls class="w-full h-full hidden"></video>
+                    <div id="placeholder-3" class="text-center p-4">
+                        <p class="cursive text-xl text-white mb-3">Video Three</p>
+                        <input type="file" id="upload-v3" accept="video/*" class="hidden" onchange="handleVideo(this, 'video-3', 'placeholder-3')">
+                        <button onclick="document.getElementById('upload-v3').click()" class="upload-btn px-4 py-1 text-xs rounded-full font-bold">Upload</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO SECTION: 3 PHOTOS -->
+        <section>
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+                <h2 class="serif text-4xl">Our Gallery of Love</h2>
+                <div class="flex gap-2">
+                    <input type="file" id="photo-upload" accept="image/*" multiple class="hidden">
+                    <button onclick="document.getElementById('photo-upload').click()" class="upload-btn px-6 py-2 rounded-full text-sm font-bold">Upload Photos</button>
+                </div>
+            </div>
+
+            <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <!-- Placeholder for 3 Photos -->
+                <div class="memory-slot flex items-center justify-center bg-rose-50 text-rose-200" id="photo-slot-1">
+                    <span class="cursive text-xl">Photo One</span>
+                </div>
+                <div class="memory-slot flex items-center justify-center bg-rose-50 text-rose-200" id="photo-slot-2">
+                    <span class="cursive text-xl">Photo Two</span>
+                </div>
+                <div class="memory-slot flex items-center justify-center bg-rose-50 text-rose-200" id="photo-slot-3">
+                    <span class="cursive text-xl">Photo Three</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOVE LETTER -->
+        <section class="mt-32 glass-card p-10 md:p-20 text-center max-w-3xl mx-auto">
+            <h3 class="cursive text-4xl mb-6">A Small Note...</h3>
+            <p class="serif text-xl leading-relaxed italic mb-8">
+                "In your smile, I see something more beautiful than the stars. In your eyes, I find a home I never knew I was looking for. Thank you for being my today and all of my tomorrows."
+            </p>
+            <p class="serif font-bold text-2xl">I Love You Forever.</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-20 text-center border-t border-rose-200 mt-20">
+        <p class="serif text-lg mb-2">Created by Naw Li Phone</p>
+        <p class="text-xs tracking-widest uppercase text-rose-400 opacity-60">Made with 💖 just for you</p>
+    </footer>
+
+    <!-- MUSIC CONTROLLER -->
+    <div class="music-controller glass-card p-3 flex items-center gap-3 shadow-xl">
+        <div id="playing-indicator" class="hidden flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-rose-500 animate-pulse">Now Playing: Niangi - Lingpaak</span>
+            <button id="toggle-music" class="text-lg">⏸️</button>
+        </div>
+        <div id="idle-indicator" class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-widest opacity-40">Music Waiting...</span>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        let player;
+        let isPlaying = false;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0', width: '0', videoId: 'Lx6k_lnRRrw',
+                playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'Lx6k_lnRRrw' },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+
+        function onPlayerReady() {
+            const startBtn = document.getElementById('start-music-btn');
+            const toggleBtn = document.getElementById('toggle-music');
+            startBtn.onclick = () => {
+                player.playVideo();
+                isPlaying = true;
+                startBtn.innerHTML = "<span>💖</span> Playing Our Song";
+                document.getElementById('playing-indicator').classList.remove('hidden');
+                document.getElementById('idle-indicator').classList.add('hidden');
+            };
+            toggleBtn.onclick = () => {
+                if (isPlaying) { player.pauseVideo(); toggleBtn.innerText = "▶️"; }
+                else { player.playVideo(); toggleBtn.innerText = "⏸️"; }
+                isPlaying = !isPlaying;
+            };
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('heart-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Video Handling Logic
+        function handleVideo(input, videoId, placeholderId) {
+            const file = input.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                const video = document.getElementById(videoId);
+                video.src = url;
+                video.classList.remove('hidden');
+                document.getElementById(placeholderId).classList.add('hidden');
+            }
+        }
+
+        // Photo Handling Logic
+        const photoUpload = document.getElementById('photo-upload');
+        const slots = ['photo-slot-1', 'photo-slot-2', 'photo-slot-3'];
+        let photoCount = 0;
+
+        photoUpload.addEventListener('change', function() {
+            const files = Array.from(this.files);
+            files.forEach(file => {
+                if (photoCount < 3) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const slot = document.getElementById(slots[photoCount]);
+                        slot.innerHTML = `<img src="${e.target.result}" alt="Memory">`;
+                        slot.classList.remove('bg-rose-50', 'text-rose-200');
+                        photoCount++;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
